@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Plan estimé & options bureau - AP12777 (Jardim São Caetano, 60 m²)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #f1f5f9;
+      --line: #cbd5e1;
+      --fg: #0f172a;
+      --sub: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 14px 20px;
+    }
+    .hdr-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { font-size: 1.15rem; margin: 0; }
+    .subtitle { font-size: 0.85rem; color: var(--sub); margin: 2px 0 0; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--muted);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      padding: 8px 13px;
+      border-radius: 7px;
+      font: 600 0.85rem/1.2 inherit;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--fg);
+      color: #fff;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .grid-top { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .plan-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border-radius: 8px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 720px;
+    }
+    h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    h3 { font-size: 0.95rem; margin: 14px 0 6px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .b-green { background: var(--accent-soft); color: var(--accent); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th { background: var(--muted); font-size: 0.78rem; text-transform: uppercase; color: var(--sub); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .alert {
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.87rem;
+      margin-top: 10px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+    .alert-ok { background: #f0fdfa; border-color: #99f6e4; color: #134e4a; }
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px) {
+      .cols-2 { grid-template-columns: 1fr; }
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .photo-item {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .photo-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+      border-color: #94a3b8;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      image-orientation: from-image;
+    }
+    /* LIGHTBOX POPUP */
+    .lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.93);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 64px 20px;
+      user-select: none;
+    }
+    .lb-overlay.open { display: flex; }
+    .lb-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 76vh;
+    }
+    .lb-img {
+      max-width: 88vw;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+      background: #0f172a;
+      image-orientation: from-image;
+    }
+    .lb-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: #ffffff;
+      font-size: 28px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .lb-btn:hover { background: rgba(15, 118, 110, 0.95); transform: translateY(-50%) scale(1.06); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close:hover { background: #dc2626; }
+    .lb-meta {
+      margin-top: 12px;
+      max-width: 860px;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .lb-counter {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #cbd5e1;
+    }
+    .lb-caption {
+      font-size: 0.92rem;
+      color: #f1f5f9;
+    }
+    @media (max-width: 680px) {
+      .lb-overlay { padding: 14px 12px; }
+      .lb-btn { width: 40px; height: 40px; font-size: 24px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+    .photo-cap {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--sub);
+    }
+    ul.compact { margin: 6px 0; padding-left: 18px; font-size: 0.88rem; }
+    ul.compact li { margin-bottom: 5px; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--sub);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .leg-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 5px;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div>
+      <h1>Plan coté estimé (60 m²) & options d'espace bureau - Réf. AP12777</h1>
+      <p class="subtitle">Condomínio Status MBigucci (Estrada das Lágrimas, 1466 - Jardim São Caetano) · Négocié 625 000 R$ (affiché 649 000 R$) · Cotes reconstituées sur photos + vidéo</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setMode('actuel')" id="btn-actuel">1. État actuel (60 m²)</button>
+      <button class="tab-btn" onclick="setMode('opt1')" id="btn-opt1">2. Option 1 : Bureau Lavanderia + Machine Terrasse</button>
+      <button class="tab-btn" onclick="setMode('opt2')" id="btn-opt2">3. Option 2 : Bureau Entrée (Painel Ripado)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid-top">
+    <!-- PLAN SVG -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h2 id="plan-title" style="margin:0;">Plan actuel estimé (entrée en bas, terrasse en haut)</h2>
+        <span id="plan-badge" class="badge b-blue">Surface privative : ~60 m² (~49,1 m² utiles hors murs)</span>
+      </div>
+
+      <div class="plan-wrap" id="svg-host"></div>
+
+      <div class="legend">
+        <span><i class="leg-dot" style="background:#334155;"></i>Murs & cloisons</span>
+        <span><i class="leg-dot" style="background:#bae6fd;"></i>Vitrages / fenêtres / cortina de vidro</span>
+        <span><i class="leg-dot" style="background:#e2e8f0;"></i>Menuiseries sur mesure (*planejados*)</span>
+        <span><i class="leg-dot" style="background:#99f6e4;"></i>Nouvel aménagement bureau / machine</span>
+        <span><i class="leg-dot" style="background:#fde68a;"></i>Point technique (gaz, eau, tableau)</span>
+      </div>
+    </section>
+
+    <!-- PANNEAU DROIT DYNAMIQUE -->
+    <aside class="card" id="side-panel"></aside>
+  </div>
+
+  <!-- RENDUS 3D DESIGN D'INTERIEUR -->
+  <section class="card" style="margin-top:18px;">
+    <h2>Simulations 3D (Design d'intérieur) : Option 1 vs Option 2 <span style="font-size:0.8rem;font-weight:400;color:var(--sub);">(clique sur une image pour agrandir)</span></h2>
+    <p style="font-size:0.86rem;color:var(--sub);margin-top:0;">Générées à l'échelle directe des photos et de la vidéo de l'appartement AP12777, avec le panneau <em>Eucatex Ripado Carvalho Tropical</em>.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;" id="grid-3d"></div>
+  </section>
+
+  <!-- COMPARATIF DES 2 OPTIONS + SURFACES -->
+  <div class="cols-2">
+    <section class="card">
+      <h2>Comparatif direct : Option 1 vs Option 2</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th>Option 1 : Bureau Lavanderia + Machine Terrasse</th>
+            <th>Option 2 : Micro-bureau Entrée (Painel Ripado)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Surface bureau</strong></td>
+            <td><strong>~1,96 m²</strong> (1,35 x 1,45 m), plateau 1,45 x 0,53 m (0,82 m hors bureau, soit ~25 cm derrière la chaise)</td>
+            <td><strong>~1,50 m²</strong> (1,35 x 1,12 m), plateau 1,10 x 0,50 m</td>
+          </tr>
+          <tr>
+            <td><strong>Lumière & air</strong></td>
+            <td><strong>Excellents</strong> (fenêtre + porte vitrée sur terrasse)</td>
+            <td><strong>Nuls</strong> (aucune fenêtre, chaud si fermé jusqu'en haut)</td>
+          </tr>
+          <tr>
+            <td><strong>Isolation appels</strong></td>
+            <td><strong>Très bonne</strong> avec porte coulissante côté cuisine</td>
+            <td><strong>Moyenne</strong> (à 50 cm de la porte d'entrée et du salon)</td>
+          </tr>
+          <tr>
+            <td><strong>Impact sur le salon</strong></td>
+            <td><strong>Aucun</strong> : salon et entrée gardent 100 % de leur volume</td>
+            <td>Rétrécit l'entrée à ~1,35 m face au bar et au frigo</td>
+          </tr>
+          <tr>
+            <td><strong>Point technique clé</strong></td>
+            <td>Habiller le <strong>compteur de gaz</strong> sous le plan + placer une <em>lava e seca</em> sous la <em>pia gourmet</em></td>
+            <td>Le <em>ripado</em> Eucatex (15 mm) n'est pas porteur : nécessite une ossature <em>drywall</em>/MDF + garder accès coffret fibre</td>
+          </tr>
+          <tr>
+            <td><strong>Budget travaux estimé</strong></td>
+            <td><strong>~3 500 à 6 000 R$</strong> (hors achat machine) : dépose tanque, menuiserie bureau + caisson gaz, adaptation pia terrasse, porte coulissante</td>
+            <td><strong>~2 800 à 4 500 R$</strong> : dépose meuble bas, cloison drywall + 3 boîtes Eucatex Ripado (450 R$), porte coulissante, plateau + éclairage/VMC</td>
+          </tr>
+          <tr>
+            <td><strong>Verdict</strong></td>
+            <td><span class="badge b-green">Recommandé pour travailler toute la journée</span></td>
+            <td><span class="badge b-amber">Appoint seulement (ou bureau semi-ouvert)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="alert alert-info">
+        <strong>Astuce hybride :</strong> tu peux utiliser 1 boîte de <em>Painel Ripado Eucatex Carvalho Tropical</em> (150 R$) pour habiller la porte coulissante entre la cuisine et la <em>lavanderia</em> dans l'Option 1, ce qui garde l'esthétique bois chaud sans rétrécir le salon.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tableau des surfaces et cotes estimées</h2>
+      <p style="font-size:0.84rem;color:var(--sub);margin-top:0;">Calibré sur les carreaux de 40 x 40 cm (cuisine/lavanderia), l'électroménager standard (four/plaque 60 cm, frigo 62 cm) et les huisseries brésiliennes (portes 80/70 cm).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pièce</th>
+            <th class="num">Cotes intérieures</th>
+            <th class="num">Surface nette</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Séjour (Sala TV / estar)</td><td class="num">2,72 x 3,05 m</td><td class="num">8,30 m²</td></tr>
+          <tr><td>Hall d'entrée & coin bar</td><td class="num">2,72 x 1,12 m</td><td class="num">3,05 m²</td></tr>
+          <tr><td>Cuisine américaine</td><td class="num">1,60 x 2,55 m</td><td class="num">4,08 m²</td></tr>
+          <tr><td><strong>Lavanderia (buanderie)</strong></td><td class="num"><strong>1,35 x 1,45 m</strong></td><td class="num"><strong>1,96 m²</strong></td></tr>
+          <tr><td><strong>Varanda Gourmet (terrasse vitrée)</strong></td><td class="num"><strong>4,40 x 1,58 m</strong></td><td class="num"><strong>6,95 m²</strong></td></tr>
+          <tr><td>Couloir nuit</td><td class="num">3,08 x 0,95 m</td><td class="num">2,93 m²</td></tr>
+          <tr><td>Chambre 1 (dressing/coiffeuse actuelle)</td><td class="num">2,40 x 3,55 m</td><td class="num">8,52 m²</td></tr>
+          <tr><td>Chambre 2 (au fond à droite du couloir)</td><td class="num">2,95 x 3,40 m</td><td class="num">9,65 m²</td></tr>
+          <tr><td>Salle de bain</td><td class="num">2,20 x 1,30 m</td><td class="num">2,86 m²</td></tr>
+          <tr style="font-weight:700;background:var(--muted);"><td>Total balayable (hors murs)</td><td class="num">-</td><td class="num">~48,6 m²</td></tr>
+          <tr style="font-weight:700;"><td>Surface privative ABNT (murs et gaines inclus)</td><td class="num">~9,95 x 6,15 m max</td><td class="num">60,0 m²</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-warn">
+        <strong>5 mesures à vérifier au mètre lors de la visite :</strong>
+        <ul class="compact">
+          <li>Largeur exacte sous la <em>pia gourmet</em> de la terrasse entre le barbecue et le rebord de fenêtre (estimée ~0,80 m ; il faut &ge; 0,62 m pour une <em>lava e seca</em>).</li>
+          <li>Hauteur du compteur de gaz sous le <em>tanque</em> (estimée ~0,48 m ; doit passer sous un plateau bureau à 0,74 m).</li>
+          <li>Largeur du pan de mur noir à gauche en entrant avant le couloir (estimée ~1,12 m).</li>
+          <li>Présence d'une prise 20A (127V ou 220V) sur la terrasse ou repiquage depuis la prise machine juste derrière la cloison.</li>
+          <li>Règlement du <em>Condomínio Status</em> sur la machine cachée en meuble bas sur terrasse vitrée.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- GALERIE COMPLETE CLIQUABLE -->
+  <section class="card" style="margin-top:18px;">
+    <h2>Toutes les photos du dossier Jardim (cliquables avec navigation &larr; / &rarr;)</h2>
+    <div class="photo-grid" id="grid-photos"></div>
+  </section>
+</main>
+
+<!-- POPUP LIGHTBOX -->
+<div class="lb-overlay" id="lightbox" onclick="onOverlayClick(event)" role="dialog" aria-modal="true">
+  <button class="lb-close" onclick="closeLB()" title="Fermer (Échap)" aria-label="Fermer">&#10005;</button>
+  <button class="lb-btn lb-prev" onclick="stepLB(-1)" title="Photo précédente (Flèche gauche)" aria-label="Précédente">&#8249;</button>
+  <div class="lb-img-wrap">
+    <img class="lb-img" id="lb-img" src="" alt="" />
+  </div>
+  <button class="lb-btn lb-next" onclick="stepLB(1)" title="Photo suivante (Flèche droite)" aria-label="Suivante">&#8250;</button>
+  <div class="lb-meta">
+    <div class="lb-counter" id="lb-counter"></div>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<script>
+// Coordinate helper: 1 meter = 82 px
+// Origin (ox, oy) = (85, 78)
+// X spans 0.00 m (West outer) to 10.08 m (East outer) -> 826 px
+// Y spans 0.00 m (North outer balcony) to 6.18 m (South entrance outer) -> 507 px
+const S = 82;
+const OX = 88;
+const OY = 74;
+const X = m => +(OX + m * S).toFixed(1);
+const Y = m => +(OY + m * S).toFixed(1);
+const L = m => +(m * S).toFixed(1);
+
+function dimH(x1, x2, y, label, above = true) {
+  const px1 = X(x1), px2 = X(x2), py = Y(y);
+  const ty = above ? py - 7 : py + 15;
+  return `
+    <g class="dim" stroke="#475569" stroke-width="1">
+      <line x1="${px1}" y1="${py}" x2="${px2}" y2="${py}" />
+      <line x1="${px1}" y1="${py-4}" x2="${px1}" y2="${py+4}" />
+      <line x1="${px2}" y1="${py-4}" x2="${px2}" y2="${py+4}" />
+      <text x="${(px1+px2)/2}" y="${ty}" text-anchor="middle" fill="#334155" stroke="none" font-size="11" font-weight="600">${label}</text>
+    </g>`;
+}
+
+function dimV(x, y1, y2, label, left = true) {
+  const px = X(x), py1 = Y(y1), py2 = Y(y2);
+  const tx = left ? px - 8 : px + 8;
+  const rot = left ? -90 : 90;
+  return `
+    <g class="dim" stroke="#475569" stroke-width="1">
+      <line x1="${px}" y1="${py1}" x2="${px}" y2="${py2}" />
+      <line x1="${px-4}" y1="${py1}" x2="${px+4}" y2="${py1}" />
+      <line x1="${px-4}" y1="${py2}" x2="${px+4}" y2="${py2}" />
+      <text x="${tx}" y="${(py1+py2)/2}" text-anchor="middle" fill="#334155" stroke="none" font-size="11" font-weight="600" transform="rotate(${rot} ${tx} ${(py1+py2)/2})">${label}</text>
+    </g>`;
+}
+
+function buildSVG(mode) {
+  // Key X coordinates (meters from West outer face):
+  // 0.00 - 0.15: West outer wall
+  // 0.15 - 3.10: Chambre 2 (width 2.95 m) | Bathroom below at 0.15 - 2.35 (length 2.20 m)
+  // 3.10 - 3.23: Wall Ch2 / Ch1
+  // 3.23 - 5.63: Chambre 1 (width 2.40 m)
+  // 5.63 - 5.76: Wall Ch1 / Sala & dark stone accent wall in entry
+  // 5.76 - 8.48: Sala & Entry hall (width 2.72 m)
+  // 8.48 - 8.61: Wall TV (Sala / Lavanderia) & Bar axis
+  // 8.61 - 10.16: Lavanderia & Kitchen (width 1.55 m)
+  // 10.16 - 10.31: East outer wall
+
+  // Key Y coordinates (meters from North outer balcony face):
+  // 0.00 - 0.12: Balcony North railing + glass curtain
+  // 0.12 - 1.70: Varanda Gourmet clear depth (1.58 m), X = 5.76 to 10.16 (width 4.40 m)
+  // 0.20 - 0.35: North exterior window wall of Ch2 & Ch1
+  // 0.35 - 3.90: Ch1 length (3.55 m) | Ch2 main length 0.35 - 3.75 (3.40 m) + door alcove 2.35 - 3.10 up to 3.90
+  // 1.70 - 1.85: Wall between Varanda and Sala/Lavanderia
+  // 1.85 - 3.30: Lavanderia length (1.45 m)
+  // 3.30 - 3.42: Short divider wall Lavanderia / Kitchen
+  // 3.42 - 5.97: Kitchen length (2.55 m)
+  // 3.90 - 4.03: North corridor wall
+  // 4.03 - 4.98: Corridor clear width (0.95 m)
+  // 3.75 - 5.05: Bathroom (width 1.30 m, Y = 3.75 to 5.05, X = 0.15 to 2.35)
+  // 4.98 - 6.10: Entry hall South of corridor (1.12 m along dark stone wall X = 5.76)
+  // 6.10 - 6.25: South entrance wall
+
+  let overlay = '';
+
+  if (mode === 'actuel') {
+    overlay = `
+      <!-- LAVANDERIA ACTUELLE -->
+      <rect x="${X(9.52)}" y="${Y(1.85)}" width="${L(0.64)}" height="${L(0.75)}" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4,3" />
+      <text x="${X(9.84)}" y="${Y(2.18)}" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="600">Niche LL</text>
+      <text x="${X(9.84)}" y="${Y(2.33)}" text-anchor="middle" font-size="8.5" fill="#64748b">0,75x0,64</text>
+
+      <!-- Tanque + Gaz dessous -->
+      <rect x="${X(9.64)}" y="${Y(2.68)}" width="${L(0.52)}" height="${L(0.55)}" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+      <text x="${X(9.90)}" y="${Y(2.93)}" text-anchor="middle" font-size="9" fill="#0369a1" font-weight="700">Tanque</text>
+      <rect x="${X(9.72)}" y="${Y(3.04)}" width="${L(0.42)}" height="${L(0.22)}" fill="#fde68a" stroke="#b45309" />
+      <text x="${X(9.93)}" y="${Y(3.19)}" text-anchor="middle" font-size="7.8" fill="#78350f" font-weight="700">GAZ</text>
+
+      <!-- Pia Gourmet Terrasse actuelle -->
+      <rect x="${X(9.61)}" y="${Y(0.92)}" width="${L(0.55)}" height="${L(0.78)}" fill="#d6d3d1" stroke="#57534e" />
+      <circle cx="${X(9.88)}" cy="${Y(1.31)}" r="10" fill="#f8fafc" stroke="#475569" />
+      <text x="${X(9.52)}" y="${Y(1.26)}" text-anchor="end" font-size="9" fill="#44403c" font-weight="600">Pia gourmet</text>
+      <text x="${X(9.52)}" y="${Y(1.41)}" text-anchor="end" font-size="8.2" fill="#57534e">(~0,80 m)</text>
+
+      <!-- Meuble bas vert/beige actuel a gauche en entrant -->
+      <rect x="${X(5.76)}" y="${Y(5.02)}" width="${L(0.43)}" height="${L(1.06)}" fill="#d6d3c4" stroke="#57534e" stroke-width="1.5" />
+      <text x="${X(6.26)}" y="${Y(5.48)}" font-size="9.5" fill="#44403c" font-weight="700">Meuble bas</text>
+      <text x="${X(6.26)}" y="${Y(5.63)}" font-size="8.5" fill="#57534e">~1,06 x 0,43 m</text>
+    `;
+  } else if (mode === 'opt1') {
+    overlay = `
+      <!-- OPTION 1: BUREAU DANS LAVANDERIA (largeur reelle ~1,35 m) -->
+      <rect x="${X(8.81)}" y="${Y(1.85)}" width="${L(1.35)}" height="${L(1.45)}" fill="#ccfbf1" fill-opacity="0.55" />
+      <!-- Plateau bureau 1.45 x 0.53 m -->
+      <rect x="${X(9.63)}" y="${Y(1.85)}" width="${L(0.53)}" height="${L(1.45)}" fill="#5eead4" stroke="#0f766e" stroke-width="2" />
+      <text x="${X(9.89)}" y="${Y(2.22)}" text-anchor="middle" font-size="8.8" fill="#134e4a" font-weight="700">BUREAU</text>
+      <text x="${X(9.89)}" y="${Y(2.37)}" text-anchor="middle" font-size="7.5" fill="#134e4a">1,45x0,53</text>
+
+      <!-- Caisson gaz ventile sous la partie Sud du bureau -->
+      <rect x="${X(9.65)}" y="${Y(2.74)}" width="${L(0.49)}" height="${L(0.54)}" fill="#fde68a" stroke="#b45309" stroke-dasharray="3,2" />
+      <text x="${X(9.89)}" y="${Y(2.97)}" text-anchor="middle" font-size="7.3" fill="#78350f" font-weight="700">Caisson</text>
+      <text x="${X(9.89)}" y="${Y(3.11)}" text-anchor="middle" font-size="7" fill="#78350f">gaz ventilé</text>
+
+      <!-- Chaise bureau (dans les 0,82 m entre bureau et mur : ~25 cm derriere le dossier) -->
+      <circle cx="${X(9.26)}" cy="${Y(2.25)}" r="21" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+      <text x="${X(9.26)}" y="${Y(2.29)}" text-anchor="middle" font-size="8" fill="#0f766e" font-weight="700">Chaise</text>
+      <text x="${X(9.22)}" y="${Y(2.78)}" text-anchor="middle" font-size="7.6" fill="#0f766e" font-weight="600">0,82 m hors bureau</text>
+      <text x="${X(9.22)}" y="${Y(2.93)}" text-anchor="middle" font-size="7.3" fill="#134e4a">(~25 cm derrière</text>
+      <text x="${X(9.22)}" y="${Y(3.06)}" text-anchor="middle" font-size="7.3" fill="#134e4a">le dossier)</text>
+
+      <!-- Porte coulissante ajoutee entre cuisine et bureau -->
+      <line x1="${X(8.81)}" y1="${Y(3.34)}" x2="${X(9.54)}" y2="${Y(3.34)}" stroke="#0f766e" stroke-width="5" />
+      <text x="${X(9.16)}" y="${Y(3.55)}" text-anchor="middle" font-size="7.8" fill="#0f766e" font-weight="700">Coulissante ~0,80m</text>
+
+      <!-- LAVE-LINGE SUR TERRASSE SOUS PIA GOURMET -->
+      <rect x="${X(9.54)}" y="${Y(0.92)}" width="${L(0.62)}" height="${L(0.76)}" rx="4" fill="#5eead4" stroke="#0f766e" stroke-width="2.2" />
+      <circle cx="${X(9.85)}" cy="${Y(1.30)}" r="13" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+      <text x="${X(9.85)}" y="${Y(1.33)}" text-anchor="middle" font-size="7.8" fill="#0f766e" font-weight="700">LL</text>
+      <text x="${X(9.46)}" y="${Y(1.22)}" text-anchor="end" font-size="9" fill="#0f766e" font-weight="700">Lava e seca</text>
+      <text x="${X(9.46)}" y="${Y(1.37)}" text-anchor="end" font-size="8" fill="#134e4a">(60x58 sous granit)</text>
+
+      <!-- Meuble bas entree conserve -->
+      <rect x="${X(5.76)}" y="${Y(5.02)}" width="${L(0.43)}" height="${L(1.06)}" fill="#e2e8f0" stroke="#94a3b8" />
+    `;
+  } else if (mode === 'opt2') {
+    overlay = `
+      <!-- Lavanderia inchangee -->
+      <rect x="${X(9.52)}" y="${Y(1.85)}" width="${L(0.64)}" height="${L(0.75)}" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4,3" />
+      <text x="${X(9.84)}" y="${Y(2.25)}" text-anchor="middle" font-size="9" fill="#334155">Lave-linge</text>
+      <rect x="${X(9.64)}" y="${Y(2.68)}" width="${L(0.52)}" height="${L(0.55)}" rx="5" fill="#e0f2fe" stroke="#0284c7" />
+      <text x="${X(9.90)}" y="${Y(2.98)}" text-anchor="middle" font-size="8.5" fill="#0369a1">Tanque</text>
+      <rect x="${X(9.61)}" y="${Y(0.92)}" width="${L(0.55)}" height="${L(0.78)}" fill="#d6d3d1" stroke="#57534e" />
+
+      <!-- OPTION 2: CABINE RIPADO A GAUCHE EN ENTRANT -->
+      <rect x="${X(5.76)}" y="${Y(4.98)}" width="${L(1.34)}" height="${L(1.12)}" fill="#fef3c7" fill-opacity="0.7" />
+      <!-- Bureau contre le mur Ouest (a la place du meuble bas : 1.10 x 0.50 m) -->
+      <rect x="${X(5.76)}" y="${Y(5.00)}" width="${L(0.50)}" height="${L(1.10)}" fill="#fcd34d" stroke="#b45309" stroke-width="2" />
+      <text x="${X(6.01)}" y="${Y(5.50)}" text-anchor="middle" font-size="9.2" fill="#78350f" font-weight="700" transform="rotate(-90 ${X(6.01)} ${Y(5.50)})">Bureau 1,10x0,50</text>
+
+      <!-- Chaise dans la cabine -->
+      <circle cx="${X(6.58)}" cy="${Y(5.55)}" r="18" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+      <text x="${X(6.58)}" y="${Y(5.59)}" text-anchor="middle" font-size="8" fill="#92400e" font-weight="700">Chaise</text>
+
+      <!-- Cloison Painel Ripado Eucatex (Nord + Est avec porte coulissante) -->
+      <line x1="${X(5.76)}" y1="${Y(4.98)}" x2="${X(7.10)}" y2="${Y(4.98)}" stroke="#92400e" stroke-width="6" stroke-dasharray="6,2" />
+      <line x1="${X(7.10)}" y1="${Y(4.98)}" x2="${X(7.10)}" y2="${Y(6.10)}" stroke="#b45309" stroke-width="6" stroke-dasharray="6,2" />
+      <text x="${X(6.45)}" y="${Y(4.88)}" text-anchor="middle" font-size="8.8" fill="#92400e" font-weight="700">Cloison + porte Ripado (1,34 x 1,12 m)</text>
+    `;
+  }
+
+  return `
+  <svg viewBox="0 0 1020 645" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1020" height="645" fill="#ffffff" />
+
+    <!-- ROOM FILLS -->
+    <!-- Varanda Gourmet -->
+    <rect x="${X(5.76)}" y="${Y(0.12)}" width="${L(4.40)}" height="${L(1.58)}" fill="#f8fafc" />
+    <!-- Chambre 2 -->
+    <rect x="${X(0.15)}" y="${Y(0.35)}" width="${L(2.95)}" height="${L(3.40)}" fill="#fcfaf5" />
+    <rect x="${X(2.35)}" y="${Y(3.75)}" width="${L(0.75)}" height="${L(0.15)}" fill="#fcfaf5" />
+    <!-- Chambre 1 -->
+    <rect x="${X(3.23)}" y="${Y(0.35)}" width="${L(2.40)}" height="${L(3.55)}" fill="#fcfaf5" />
+    <!-- Salle de bain -->
+    <rect x="${X(0.15)}" y="${Y(3.88)}" width="${L(2.20)}" height="${L(1.30)}" fill="#f0f9ff" />
+    <!-- Couloir -->
+    <rect x="${X(2.48)}" y="${Y(4.03)}" width="${L(3.28)}" height="${L(0.95)}" fill="#fafaf9" />
+    <!-- Sala & Hall -->
+    <rect x="${X(5.76)}" y="${Y(1.85)}" width="${L(2.72)}" height="${L(4.25)}" fill="#fafaf9" />
+    <!-- Lavanderia & Cuisine -->
+    <rect x="${X(8.61)}" y="${Y(1.85)}" width="${L(1.55)}" height="${L(4.12)}" fill="#f8fafc" />
+
+    <!-- FIXED FURNITURE & PLANEJADOS -->
+    <!-- Chambre 1: Grand placard coulissant Est (2.55 x 0.58) + Placard Ouest (1.15 x 0.52) + Coiffeuse zebree (1.50 x 0.45) -->
+    <rect x="${X(5.05)}" y="${Y(0.40)}" width="${L(0.58)}" height="${L(2.55)}" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="${X(5.34)}" y="${Y(1.68)}" text-anchor="middle" font-size="9" fill="#475569" transform="rotate(-90 ${X(5.34)} ${Y(1.68)})">Placard coulissant (2,55 m)</text>
+    <rect x="${X(3.23)}" y="${Y(1.92)}" width="${L(0.52)}" height="${L(1.20)}" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="${X(3.49)}" y="${Y(2.52)}" text-anchor="middle" font-size="8.5" fill="#475569" transform="rotate(-90 ${X(3.49)} ${Y(2.52)})">Placard</text>
+    <rect x="${X(3.23)}" y="${Y(0.40)}" width="${L(0.45)}" height="${L(1.50)}" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="${X(3.45)}" y="${Y(1.15)}" text-anchor="middle" font-size="8.5" fill="#475569" transform="rotate(-90 ${X(3.45)} ${Y(1.15)})">Coiffeuse</text>
+
+    <!-- Chambre 2: Bureau suspendu en L sous fenetre -->
+    <rect x="${X(0.15)}" y="${Y(0.35)}" width="${L(2.95)}" height="${L(0.45)}" fill="#e2e8f0" stroke="#94a3b8" />
+    <rect x="${X(0.15)}" y="${Y(0.80)}" width="${L(0.42)}" height="${L(0.55)}" fill="#e2e8f0" stroke="#94a3b8" />
+    <text x="${X(1.62)}" y="${Y(0.62)}" text-anchor="middle" font-size="8.5" fill="#475569">Banc / bureau suspendu existant</text>
+
+    <!-- Salle de bain: Douche vitree (1.05 x 1.30) + Vasque + WC -->
+    <rect x="${X(0.15)}" y="${Y(3.88)}" width="${L(1.02)}" height="${L(1.30)}" fill="#e0f2fe" stroke="#38bdf8" />
+    <text x="${X(0.66)}" y="${Y(4.56)}" text-anchor="middle" font-size="9" fill="#0369a1">Douche</text>
+    <rect x="${X(1.22)}" y="${Y(3.88)}" width="${L(0.58)}" height="${L(0.44)}" fill="#e2e8f0" stroke="#64748b" />
+    <text x="${X(1.51)}" y="${Y(4.14)}" text-anchor="middle" font-size="8" fill="#334155">Vasque</text>
+    <ellipse cx="${X(1.55)}" cy="${Y(4.92)}" rx="14" ry="18" fill="#ffffff" stroke="#64748b" />
+    <text x="${X(1.55)}" y="${Y(4.95)}" text-anchor="middle" font-size="7.5" fill="#475569">WC</text>
+
+    <!-- Sala: Banc TV + Panneau TV + Bar Americain -->
+    <rect x="${X(8.30)}" y="${Y(1.90)}" width="${L(0.38)}" height="${L(1.38)}" fill="#d6d3d1" stroke="#78716c" />
+    <text x="${X(8.49)}" y="${Y(2.60)}" text-anchor="middle" font-size="8.5" fill="#44403c" transform="rotate(-90 ${X(8.49)} ${Y(2.60)})">Banc & TV</text>
+    <rect x="${X(8.18)}" y="${Y(3.28)}" width="${L(0.45)}" height="${L(1.85)}" fill="#78716c" stroke="#44403c" />
+    <text x="${X(8.40)}" y="${Y(4.20)}" text-anchor="middle" font-size="9" fill="#ffffff" font-weight="600" transform="rotate(-90 ${X(8.40)} ${Y(4.20)})">Bar américain (1,85 m)</text>
+    <circle cx="${X(7.92)}" cy="${Y(3.85)}" r="13" fill="#e7e5e4" stroke="#57534e" />
+    <circle cx="${X(7.92)}" cy="${Y(4.55)}" r="13" fill="#e7e5e4" stroke="#57534e" />
+
+    <!-- Cuisine: Plan granit (Four/plaque 0.60 + Evier 0.85 + Tiroirs 0.45) + Frigo 0.65 -->
+    <rect x="${X(9.56)}" y="${Y(3.42)}" width="${L(0.60)}" height="${L(1.88)}" fill="#cbd5e1" stroke="#475569" />
+    <rect x="${X(9.62)}" y="${Y(3.50)}" width="${L(0.48)}" height="${L(0.52)}" fill="#334155" />
+    <text x="${X(9.86)}" y="${Y(3.80)}" text-anchor="middle" font-size="8" fill="#ffffff">Plaque</text>
+    <rect x="${X(9.64)}" y="${Y(4.18)}" width="${L(0.44)}" height="${L(0.55)}" rx="3" fill="#f8fafc" stroke="#475569" />
+    <text x="${X(9.86)}" y="${Y(4.49)}" text-anchor="middle" font-size="8" fill="#334155">Évier</text>
+    <rect x="${X(9.50)}" y="${Y(5.32)}" width="${L(0.65)}" height="${L(0.64)}" rx="3" fill="#94a3b8" stroke="#334155" />
+    <text x="${X(9.82)}" y="${Y(5.68)}" text-anchor="middle" font-size="8.5" fill="#ffffff" font-weight="700">Frigo</text>
+
+    <!-- Terrasse: Barbecue (Churrasqueira 0.80 x 0.62) + Table terrasse -->
+    <rect x="${X(9.54)}" y="${Y(0.12)}" width="${L(0.62)}" height="${L(0.80)}" fill="#fca5a5" stroke="#991b1b" stroke-width="1.5" />
+    <text x="${X(9.85)}" y="${Y(0.48)}" text-anchor="middle" font-size="8.5" fill="#7f1d1d" font-weight="700">BBQ</text>
+    <text x="${X(9.85)}" y="${Y(0.62)}" text-anchor="middle" font-size="7.5" fill="#7f1d1d">0,80x0,62</text>
+    <rect x="${X(6.40)}" y="${Y(0.32)}" width="${L(1.25)}" height="${L(0.68)}" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,2" />
+    <text x="${X(7.02)}" y="${Y(0.70)}" text-anchor="middle" font-size="8.5" fill="#64748b">Table terrasse</text>
+
+    <!-- Coffrets electrique & fibre -->
+    <rect x="${X(8.92)}" y="${Y(5.91)}" width="${L(0.38)}" height="${L(0.08)}" fill="#fde68a" stroke="#b45309" />
+    <text x="${X(9.11)}" y="${Y(5.85)}" text-anchor="middle" font-size="7.5" fill="#92400e">Tableau élec.</text>
+    <rect x="${X(6.25)}" y="${Y(6.02)}" width="${L(0.55)}" height="${L(0.08)}" fill="#fde68a" stroke="#b45309" />
+    <text x="${X(6.52)}" y="${Y(5.96)}" text-anchor="middle" font-size="7.5" fill="#92400e">Coffret VDI/fibre</text>
+
+    <!-- MODE-SPECIFIC OVERLAY -->
+    ${overlay}
+
+    <!-- MASONRY WALLS -->
+    <g fill="#334155">
+      <!-- West outer wall -->
+      <rect x="${X(0.00)}" y="${Y(0.20)}" width="${L(0.15)}" height="${L(5.13)}" />
+      <!-- North wall Ch2 & Ch1 (with 2 windows) -->
+      <rect x="${X(0.00)}" y="${Y(0.20)}" width="${L(1.02)}" height="${L(0.15)}" />
+      <rect x="${X(2.22)}" y="${Y(0.20)}" width="${L(1.61)}" height="${L(0.15)}" />
+      <rect x="${X(5.03)}" y="${Y(0.20)}" width="${L(0.73)}" height="${L(0.15)}" />
+      <!-- West wall of Varanda -->
+      <rect x="${X(5.63)}" y="${Y(0.00)}" width="${L(0.13)}" height="${L(3.90)}" />
+      <!-- East outer wall -->
+      <rect x="${X(10.16)}" y="${Y(0.00)}" width="${L(0.15)}" height="${L(6.12)}" />
+      <!-- Wall Ch2 / Ch1 -->
+      <rect x="${X(3.10)}" y="${Y(0.35)}" width="${L(0.13)}" height="${L(3.55)}" />
+      <!-- North wall of Bathroom & Corridor -->
+      <rect x="${X(0.15)}" y="${Y(3.75)}" width="${L(2.20)}" height="${L(0.13)}" />
+      <!-- Corridor North wall segments (doors Ch2 at 2.48..3.10 & Ch1 at 3.23..4.00) -->
+      <rect x="${X(4.00)}" y="${Y(3.90)}" width="${L(1.76)}" height="${L(0.13)}" />
+      <!-- Bathroom East wall (with door 4.18..4.88) -->
+      <rect x="${X(2.35)}" y="${Y(3.75)}" width="${L(0.13)}" height="${L(0.43)}" />
+      <rect x="${X(2.35)}" y="${Y(4.88)}" width="${L(0.13)}" height="${L(0.45)}" />
+      <!-- Bathroom & Corridor South wall -->
+      <rect x="${X(0.00)}" y="${Y(5.18)}" width="${L(2.48)}" height="${L(0.15)}" />
+      <rect x="${X(2.35)}" y="${Y(4.98)}" width="${L(3.41)}" height="${L(0.15)}" />
+      <!-- Dark 3D stone wall left of entrance -->
+      <rect x="${X(5.63)}" y="${Y(4.98)}" width="${L(0.13)}" height="${L(1.27)}" fill="#1e293b" />
+      <!-- South wall Entrance & Kitchen back -->
+      <rect x="${X(5.63)}" y="${Y(6.10)}" width="${L(1.37)}" height="${L(0.15)}" />
+      <rect x="${X(7.85)}" y="${Y(6.10)}" width="${L(0.65)}" height="${L(0.15)}" />
+      <rect x="${X(8.35)}" y="${Y(5.97)}" width="${L(1.96)}" height="${L(0.15)}" />
+      <!-- Wall between Varanda and Sala / Lavanderia -->
+      <rect x="${X(5.76)}" y="${Y(1.70)}" width="${L(0.40)}" height="${L(0.15)}" />
+      <rect x="${X(7.81)}" y="${Y(1.70)}" width="${L(0.82)}" height="${L(0.15)}" />
+      <!-- TV Wall between Sala and Lavanderia (decroche de ~20 cm vers l'Est vs bar : largeur lavanderia ~1,35 m) -->
+      <rect x="${X(8.68)}" y="${Y(1.85)}" width="${L(0.13)}" height="${L(1.45)}" />
+      <!-- Short divider stub Lavanderia / Kitchen -->
+      <rect x="${X(9.54)}" y="${Y(3.30)}" width="${L(0.62)}" height="${L(0.12)}" />
+    </g>
+
+    <!-- GLAZING & WINDOWS -->
+    <!-- Cortina de vidro Varanda Gourmet -->
+    <rect x="${X(5.76)}" y="${Y(0.02)}" width="${L(4.40)}" height="${L(0.10)}" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+    <!-- Windows Ch2 & Ch1 -->
+    <rect x="${X(1.02)}" y="${Y(0.22)}" width="${L(1.20)}" height="${L(0.11)}" fill="#bae6fd" stroke="#0284c7" />
+    <rect x="${X(3.83)}" y="${Y(0.22)}" width="${L(1.20)}" height="${L(0.11)}" fill="#bae6fd" stroke="#0284c7" />
+    <!-- Sliding glass door Sala -> Varanda (1.65 m) -->
+    <rect x="${X(6.16)}" y="${Y(1.72)}" width="${L(1.65)}" height="${L(0.11)}" fill="#bae6fd" stroke="#0284c7" />
+    <!-- Glass door (0.72 m) + Window (0.81 m) Lavanderia -> Varanda -->
+    <rect x="${X(8.63)}" y="${Y(1.72)}" width="${L(0.72)}" height="${L(0.11)}" fill="#7dd3fc" stroke="#0369a1" />
+    <rect x="${X(9.35)}" y="${Y(1.72)}" width="${L(0.81)}" height="${L(0.11)}" fill="#bae6fd" stroke="#0284c7" />
+
+    <!-- DOORS & SWING ARCS -->
+    <g stroke="#475569" stroke-width="1.5" fill="none">
+      <!-- Entrance door (0.85 m, bottom) -->
+      <line x1="${X(7.85)}" y1="${Y(6.15)}" x2="${X(7.85)}" y2="${Y(5.30)}" stroke="#0f172a" stroke-width="2.5" />
+      <path d="M ${X(7.00)} ${Y(6.15)} A ${L(0.85)} ${L(0.85)} 0 0 1 ${X(7.85)} ${Y(5.30)}" stroke-dasharray="3,3" />
+      <!-- Ch1 door -->
+      <line x1="${X(4.00)}" y1="${Y(3.95)}" x2="${X(4.00)}" y2="${Y(3.18)}" stroke="#0f172a" stroke-width="2" />
+      <path d="M ${X(3.23)} ${Y(3.95)} A ${L(0.77)} ${L(0.77)} 0 0 1 ${X(4.00)} ${Y(3.18)}" stroke-dasharray="3,3" />
+      <!-- Ch2 door -->
+      <line x1="${X(3.08)}" y1="${Y(3.95)}" x2="${X(3.08)}" y2="${Y(3.22)}" stroke="#0f172a" stroke-width="2" />
+      <path d="M ${X(2.38)} ${Y(3.95)} A ${L(0.70)} ${L(0.70)} 0 0 1 ${X(3.08)} ${Y(3.22)}" stroke-dasharray="3,3" />
+      <!-- Bathroom door -->
+      <line x1="${X(2.40)}" y1="${Y(4.18)}" x2="${X(1.72)}" y2="${Y(4.18)}" stroke="#0f172a" stroke-width="2" />
+      <path d="M ${X(2.40)} ${Y(4.88)} A ${L(0.68)} ${L(0.68)} 0 0 1 ${X(1.72)} ${Y(4.18)}" stroke-dasharray="3,3" />
+    </g>
+
+    <!-- ROOM LABELS -->
+    <g font-family="system-ui, sans-serif" text-anchor="middle">
+      <text x="${X(7.02)}" y="${Y(1.28)}" font-size="12" font-weight="700" fill="#0f172a">VARANDA GOURMET (vitrée)</text>
+      <text x="${X(7.02)}" y="${Y(1.46)}" font-size="10" fill="#475569">~4,40 x 1,58 m (~7,0 m²)</text>
+
+      <text x="${X(6.95)}" y="${Y(2.85)}" font-size="13" font-weight="700" fill="#0f172a">SÉJOUR (SALA)</text>
+      <text x="${X(6.95)}" y="${Y(3.05)}" font-size="10.5" fill="#475569">~2,72 x 3,05 m (~8,3 m²)</text>
+
+      <text x="${X(7.58)}" y="${Y(5.12)}" font-size="11" font-weight="700" fill="#0f172a">ENTRÉE</text>
+      <text x="${X(7.42)}" y="${Y(6.42)}" font-size="11" font-weight="700" fill="#0f766e">▲ PORTE D'ENTRÉE</text>
+
+      <text x="${X(9.06)}" y="${Y(4.52)}" font-size="11.5" font-weight="700" fill="#0f172a">CUISINE</text>
+      <text x="${X(9.06)}" y="${Y(4.70)}" font-size="9.5" fill="#475569">1,60 x 2,55 m</text>
+
+      <text x="${X(4.35)}" y="${Y(2.05)}" font-size="12" font-weight="700" fill="#0f172a">CHAMBRE 1</text>
+      <text x="${X(4.35)}" y="${Y(2.24)}" font-size="10" fill="#475569">2,40 x 3,55 m (8,5 m²)</text>
+
+      <text x="${X(1.62)}" y="${Y(2.05)}" font-size="12.5" font-weight="700" fill="#0f172a">CHAMBRE 2</text>
+      <text x="${X(1.62)}" y="${Y(2.24)}" font-size="10" fill="#475569">2,95 x 3,40 m (9,7 m²)</text>
+
+      <text x="${X(4.15)}" y="${Y(4.52)}" font-size="11" font-weight="600" fill="#475569">COULOIR (0,95 m)</text>
+      <text x="${X(1.25)}" y="${Y(5.48)}" font-size="10.5" font-weight="700" fill="#0369a1">SALLE DE BAIN (2,20 x 1,30 m)</text>
+    </g>
+
+    <!-- ARCHITECTURAL DIMENSIONS (COTAS) -->
+    ${dimH(0.15, 3.10, -0.18, "2,95 m", true)}
+    ${dimH(3.23, 5.63, -0.18, "2,40 m", true)}
+    ${dimH(5.76, 10.16, -0.32, "4,40 m (terrasse)", true)}
+    ${dimH(5.76, 8.48, 6.62, "2,72 m (séjour / entrée)", false)}
+    ${dimH(8.61, 10.16, 6.62, "1,55 m", false)}
+
+    ${dimV(-0.32, 0.35, 3.75, "3,40 m", true)}
+    ${dimV(-0.32, 3.88, 5.18, "1,30 m", true)}
+    ${dimV(10.62, 0.12, 1.70, "1,58 m", false)}
+    ${dimV(10.62, 1.85, 3.30, "1,45 m (lavand.)", false)}
+    ${dimV(10.62, 3.42, 5.97, "2,55 m (cuisine)", false)}
+  </svg>`;
+}
+
+const PANELS = {
+  actuel: `
+    <span class="badge b-blue">Diagnostic de l'existant</span>
+    <h2 style="margin-top:8px;">Ce que révèlent la vidéo et les photos</h2>
+    <ul class="compact">
+      <li><strong>Immeuble identifié :</strong> <em>Condomínio Status (MBigucci)</em>, Estrada das Lágrimas 1466, Jardim São Caetano (plan type officiel de 60 m², 2 ch., 1 SDB, 1 place).</li>
+      <li><strong>La Lavanderia (~1,55 x 1,45 m = 2,25 m²) :</strong> située dans le prolongement Nord de la cuisine, elle donne directement sur la terrasse par une <strong>porte vitrée (~0,72 m)</strong> et une <strong>fenêtre coulissante (~0,80 m)</strong>.</li>
+      <li><strong>Découverte importante à 00:32 dans la vidéo :</strong> juste sous le lavabo en céramique (<em>tanque</em>) se trouvent le <strong>compteur individuel de gaz</strong>, les vannes d'arrêt et une grille basse d'aération permanente.</li>
+      <li><strong>La Terrasse (~4,40 x 1,58 m = 7,0 m²) :</strong> déjà entièrement fermée en verre (<em>cortina de vidro</em> + stores) et équipée à droite du barbecue d'un <strong>meuble d'évier (~0,80 m)</strong> avec eau, vidange, siphon de sol et prise électrique.</li>
+      <li><strong>À gauche en entrant :</strong> le meuble bas beige/gris-vert (~1,06 x 0,43 m) est posé contre un pan de mur en parement sombre d'environ <strong>1,12 m</strong> juste avant l'ouverture du couloir des chambres.</li>
+    </ul>
+    <div class="alert alert-info">
+      Clique sur les onglets <strong>Option 1</strong> et <strong>Option 2</strong> en haut pour visualiser les deux implantations à l'échelle sur le plan.
+    </div>
+  `,
+  opt1: `
+    <span class="badge b-green">Option 1 - La plus confortable au quotidien</span>
+    <h2 style="margin-top:8px;">Bureau dans la Lavanderia + Machine sur Terrasse</h2>
+    <h3>1. Côté Bureau (Lavanderia : ~1,35 x 1,45 m)</h3>
+    <ul class="compact">
+      <li><strong>Dépose du lavabo (<em>tanque</em>) :</strong> on retire la vasque céramique et sa colonne et on bouchonne l'eau/vidange.</li>
+      <li><strong>Gestion du compteur de gaz :</strong> surtout ne pas le murer. On l'entoure d'un <strong>petit caisson bas ventilé</strong> (porte ajourée démontable, ~50 x 35 cm, h. 62 cm) sous la partie droite du bureau.</li>
+      <li><strong>Plateau sur mesure de 1,45 x 0,52-0,55 m (h. 74 cm) :</strong> il reste <strong>~0,80 à 0,83 m entre le bord du bureau et le mur derrière toi</strong> (2 carreaux de 40 cm), soit <strong>~25 cm libres derrière le dossier du fauteuil</strong> une fois assis (prévoir un fauteuil compact sans base XXL).</li>
+      <li><strong>Isolation phonique :</strong> ajout d'une <strong>porte coulissante</strong> (~0,80 m, avec détalonnage bas de 2 cm pour la ventilation gaz) entre la cuisine et le bureau.</li>
+    </ul>
+    <h3>2. Côté Machine à laver (Terrasse)</h3>
+    <ul class="compact">
+      <li><strong>Emplacement idéal :</strong> à droite du barbecue, à la place du placard bas de la <em>pia gourmet</em> (~0,80 m de large).</li>
+      <li><strong>Pourquoi c'est simple :</strong> eau froide, évacuation d'évier, siphon de sol et prise sont <strong>déjà sur place</strong>, et la terrasse est vitrée (hors pluie).</li>
+      <li><strong>Modèle conseillé :</strong> une lavante-séchante frontale compacte (<em>lava e seca</em> 60 x 55-58 cm, h. 85 cm) glissée sous le plan granit (remonté à 88-90 cm si besoin) et cachée derrière deux portes menuisées (invisible depuis la façade).</li>
+    </ul>
+  `,
+  opt2: `
+    <span class="badge b-amber">Option 2 - Sans toucher à la plomberie</span>
+    <h2 style="margin-top:8px;">Micro-bureau à l'entrée en Painel Ripado</h2>
+    <h3>1. Implantation pour que ça rentre vraiment</h3>
+    <ul class="compact">
+      <li><strong>Contrainte clé :</strong> le mur sombre à gauche en entrant ne fait que <strong>~1,12 m</strong> avant le couloir des chambres.</li>
+      <li>Si tu mettais le bureau contre le mur de la porte d'entrée, tu n'aurais que ~60 cm pour la chaise avant de boucher le couloir.</li>
+      <li><strong>La bonne disposition (dessinée ici) :</strong> mettre le bureau <strong>à la place exacte du meuble bas actuel</strong> contre le mur Ouest (<strong>1,10 x 0,50 m</strong>), et placer la cloison + porte coulissante en <em>ripado</em> à <strong>1,34 m</strong> du mur Ouest. Tu obtiens <strong>0,84 m de recul fauteuil</strong> sans mordre sur le couloir, et il reste ~1,38 m de passage dans l'entrée.</li>
+    </ul>
+    <h3>2. Points de vigilance avec le Painel Eucatex</h3>
+    <ul class="compact">
+      <li><strong>Structure :</strong> le <em>Painel Ripado Eucatex Carvalho Tropical 2,70 m</em> (149,85 R$ la boîte de 6 lames = ~0,93 m de large, ép. 15 mm) est un habillage mural, pas une cloison. Il faut monter une ossature légère (<em>drywall</em> 48 mm ou MDF 18 mm) et coller 3 boîtes de <em>ripado</em> dessus.</li>
+      <li><strong>Chaleur & aération :</strong> dans 1,50 m² sans fenêtre, fermer jusqu'au plafond sera étouffant. Prévoir une imposte ajourée en haut (lames espacées façon claustra) + un petit ventilateur silencieux.</li>
+      <li><strong>Coffret blanc mural :</strong> le coffret VDI/fibre en haut à gauche de la porte d'entrée reste accessible à l'intérieur du bureau (pratique pour brancher le PC en Ethernet).</li>
+    </ul>
+  `
+};
+
+const TITLES = {
+  actuel: ["Plan actuel estimé (entrée en bas, terrasse en haut)", "Surface privative : ~60 m² (~48,6 m² hors murs)", "badge b-blue"],
+  opt1: ["Option 1 : Bureau fermé dans la Lavanderia (1,96 m²) + Machine sous Pia Gourmet", "Recommandé : lumière naturelle + salon préservé", "badge b-green"],
+  opt2: ["Option 2 : Micro-bureau fermé en Painel Ripado à gauche de l'entrée (1,50 m²)", "Zéro plomberie, mais sans fenêtre et entrée réduite", "badge b-amber"]
+};
+
+const GALLERY = [
+  { src: "3D-option1-bureau-lavanderia.jpg", group: "3d", title: "Option 1 (vue bureau 3D)", desc: "Bureau chêne 1,45 x 0,53 m dans la lavanderia (~1,35 m de large, ~20-25 cm derrière le fauteuil), caisson gaz ventilé à droite et porte coulissante en ripado." },
+  { src: "3D-option1-lave-linge-terrasse.jpg", group: "3d", title: "Option 1 (vue terrasse 3D)", desc: "Lavante-séchante frontale (lava e seca) encastrée sous le plan granit à droite du barbecue, derrière portes persiennes repliables." },
+  { src: "3D-option2-bureau-entree-ripado.jpg", group: "3d", title: "Option 2 (vue entrée 3D)", desc: "Micro-cabine bureau (~1,34 x 1,12 m) en Painel Ripado Eucatex Carvalho Tropical à gauche en entrant, avec imposte ajourée en haut." },
+  { src: "AP12777-01.webp", group: "ph", title: "AP12777-01 - Séjour & bar", desc: "Séjour (~2,72 m de large), bar américain bois foncé, cuisine ouverte et porte-fenêtre terrasse." },
+  { src: "AP12777-02.webp", group: "ph", title: "AP12777-02 - Cuisine vers Lavanderia", desc: "Enfilade cuisine (2,55 m) ouverte sur la lavanderia (1,45 m) et sa porte vitrée donnant sur la terrasse." },
+  { src: "AP12777-03.webp", group: "ph", title: "AP12777-03 - Cuisine américaine", desc: "Plan granit noir (plaque/four 60 cm, évier, tiroirs, frigo) et passage d'environ 1,00 m (2,5 carreaux)." },
+  { src: "AP12777-04.webp", group: "ph", title: "AP12777-04 - Barbecue & Pia Gourmet", desc: "Angle Est terrasse : barbecue (~0,85 m) + meuble évier (~0,80 m, eau, vidange et siphon de sol déjà présents)." },
+  { src: "AP12777-05.webp", group: "ph", title: "AP12777-05 - Varanda Gourmet (vue Ouest)", desc: "Terrasse vitrée avec table repas et vue côté parc / école." },
+  { src: "AP12777-06.webp", group: "ph", title: "AP12777-06 - Varanda Gourmet (vue Est)", desc: "Terrasse (~4,40 x 1,58 m) fermée en cortina de vidro, porte-fenêtre séjour à droite et accès lavanderia au fond." },
+  { src: "AP12777-07.webp", group: "ph", title: "AP12777-07 - Chambre 2", desc: "Chambre du fond (~2,95 x 3,40 m) avec banc/bureau suspendu en L sous la fenêtre." },
+  { src: "AP12777-08.webp", group: "ph", title: "AP12777-08 - Chambre 1 (dressing)", desc: "Chambre 1 (~2,40 x 3,55 m) équipée d'un grand placard coulissant à gauche et placard + coiffeuse à droite." },
+  { src: "AP12777-09.webp", group: "ph", title: "AP12777-09 - Salle de bain", desc: "Salle de bain (~2,20 x 1,30 m) en bout de couloir (reflet direct sur la cuisine dans le miroir)." },
+  { src: "AP12777-10.webp", group: "ph", title: "AP12777-10 - Salle de sport (musculation)", desc: "Équipements du Condomínio Status : espace fitness / boxe." },
+  { src: "AP12777-11.webp", group: "ph", title: "AP12777-11 - Salle de sport (cardio)", desc: "Équipements du Condomínio Status : vélos et tapis de course." },
+  { src: "AP12777-12.webp", group: "ph", title: "AP12777-12 - Brinquedoteca", desc: "Espace jeux enfants couvert de la copropriété." },
+  { src: "AP12777-13.webp", group: "ph", title: "AP12777-13 - Hall / Salon commun", desc: "Parties communes au rez-de-chaussée." },
+  { src: "AP12777-14.webp", group: "ph", title: "AP12777-14 - Churrasqueira collective", desc: "Espace barbecue couvert et aire de jeux extérieure." },
+  { src: "AP12777-15.webp", group: "ph", title: "AP12777-15 - Piscines", desc: "Piscines adulte et enfant du Condomínio Status." },
+  { src: "AP12777-16.webp", group: "ph", title: "AP12777-16 - Salle de jeux", desc: "Baby-foot et tables de jeux de la copropriété." },
+  { src: "painel-ripado-eucatex-carvalho-tropical.jpg", group: "ph", title: "Painel Ripado Eucatex Carvalho Tropical", desc: "Boîte de 6 lames de 2,70 m (~0,93 m de large, ép. 15 mm, 149,85 R$)." },
+  { src: "451449.jpg", group: "ph", title: "Vue balcon 1 (photo visite)", desc: "Vis-à-vis frontal depuis la terrasse de l'appartement." },
+  { src: "451450.jpg", group: "ph", title: "Vue balcon 2 (photo visite)", desc: "Vue latérale sur les deux tours et la cour arborée." }
+];
+
+let curLB = 0;
+
+function renderGalleries() {
+  const g3d = document.getElementById('grid-3d');
+  const gph = document.getElementById('grid-photos');
+  let h3d = '', hph = '';
+  GALLERY.forEach((item, idx) => {
+    const imgStyle = item.group === '3d' ? ' style="height:230px;"' : '';
+    const card = `
+      <div class="photo-item" onclick="openLB(${idx})" tabindex="0" onkeydown="if(event.key==='Enter')openLB(${idx})">
+        <img src="${item.src}" alt="${item.title}" loading="lazy"${imgStyle} />
+        <div class="photo-cap"><strong>${item.title}</strong> : ${item.desc}</div>
+      </div>`;
+    if (item.group === '3d') h3d += card;
+    else hph += card;
+  });
+  g3d.innerHTML = h3d;
+  gph.innerHTML = hph;
+}
+
+function openLB(idx) {
+  curLB = (idx + GALLERY.length) % GALLERY.length;
+  updateLB();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLB() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function stepLB(delta) {
+  curLB = (curLB + delta + GALLERY.length) % GALLERY.length;
+  updateLB();
+}
+
+function updateLB() {
+  const item = GALLERY[curLB];
+  const img = document.getElementById('lb-img');
+  img.src = item.src;
+  img.alt = item.title;
+  document.getElementById('lb-counter').textContent = `${curLB + 1} / ${GALLERY.length}`;
+  document.getElementById('lb-caption').innerHTML = `<strong>${item.title}</strong> - ${item.desc}`;
+}
+
+function onOverlayClick(e) {
+  if (e.target.id === 'lightbox') closeLB();
+}
+
+document.addEventListener('keydown', e => {
+  const open = document.getElementById('lightbox').classList.contains('open');
+  if (!open) return;
+  if (e.key === 'Escape') closeLB();
+  else if (e.key === 'ArrowRight') stepLB(1);
+  else if (e.key === 'ArrowLeft') stepLB(-1);
+});
+
+let touchStartX = null;
+document.getElementById('lightbox').addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById('lightbox').addEventListener('touchend', e => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1);
+  touchStartX = null;
+}, { passive: true });
+
+function setMode(m) {
+  ['actuel', 'opt1', 'opt2'].forEach(k => {
+    document.getElementById('btn-' + k).classList.toggle('active', k === m);
+  });
+  document.getElementById('svg-host').innerHTML = buildSVG(m);
+  document.getElementById('side-panel').innerHTML = PANELS[m];
+  document.getElementById('plan-title').textContent = TITLES[m][0];
+  const b = document.getElementById('plan-badge');
+  b.textContent = TITLES[m][1];
+  b.className = TITLES[m][2];
+}
+
+renderGalleries();
+setMode('opt1');
+</script>
+</body>
+</html>
